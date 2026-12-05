@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080817">
+<title>ORBITA — Sening olaming</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080817;color:white;
+ font-family:Arial,sans-serif;min-height:100vh;
+ background-image:radial-gradient(ellipse at 50% 30%,#20204b 0%,#080817 65%);
+}
+header{text-align:center;padding:25px 10px}
+.logo{font-size:34px;font-weight:900;letter-spacing:8px;
+ background:linear-gradient(90deg,#7be7ff,#bd8aff,#ff8bd8);
+ -webkit-background-clip:text;color:transparent}
+header p{color:#a8a8c9;font-size:13px;letter-spacing:2px}
+main{max-width:540px;margin:auto;padding:15px}
+.panel{
+ background:#17172a;border:1px solid #343451;
+ border-radius:22px;padding:22px;margin-bottom:18px;
+ box-shadow:0 10px 40px #0005
+}
+h2{font-size:19px;margin-top:0}
+label{display:block;color:#c4c4e1;margin:15px 0 8px}
+input,select{
+ width:100%;padding:14px;border-radius:12px;
+ border:1px solid #444464;background:#0c0c1c;
+ color:white;font-size:16px;outline:none
+}
+.colors{display:flex;gap:13px;flex-wrap:wrap}
+.color{
+ width:42px;height:42px;border-radius:50%;
+ border:3px solid transparent;cursor:pointer
+}
+.color.active{border-color:white;transform:scale(1.15)}
+button{
+ border:0;border-radius:13px;padding:15px;
+ font-size:15px;font-weight:bold;cursor:pointer;
+ color:white;background:linear-gradient(100deg,#6656ff,#b04bdf)
+}
+button:active{transform:scale(.97)}
+.primary{width:100%;margin-top:20px}
+#result{display:none;text-align:center}
+.space{
+ position:relative;height:290px;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(ellipse,#20204a,#0b0b1d 70%);
+ border-radius:18px;margin:15px 0
+}
+.planet{
+ width:155px;height:155px;border-radius:50%;
+ position:relative;z-index:2;
+ background:radial-gradient(circle at 30% 25%,var(--light),var(--planet) 45%,#080817 100%);
+ box-shadow:inset -15px -15px 30px #0009,
+ 0 0 35px var(--planet),0 0 80px var(--planet);
+ animation:float 4s ease-in-out infinite
+}
+.planet:after{
+ content:"";position:absolute;inset:0;border-radius:50%;
+ background:linear-gradient(120deg,#ffffff55,transparent 50%,#0008)
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0) rotate(-5deg)}
+ 50%{transform:translateY(-12px) rotate(5deg)}
+}
+.ring{
+ position:absolute;width:245px;height:75px;
+ border:3px solid #ffffff80;border-radius:50%;
+ transform:rotate(-20deg);z-index:3;
+ box-shadow:0 0 15px var(--planet)
+}
+.star{
+ position:absolute;width:7px;height:7px;border-radius:50%;
+ background:#fff;box-shadow:0 0 12px #fff;
+ animation:twinkle 2s infinite alternate
+}
+@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
+#planetName{font-size:27px;margin:12px 0 5px}
+#description{color:#b9b9d5;line-height:1.6}
+.actions{display:flex;gap:10px;margin-top:15px}
+.actions button{flex:1}
+.secondary{background:#30304c}
+.small{color:#9696b9;font-size:12px;line-height:1.5}
+#friendList{color:#c6c6e9;line-height:1.8}
+footer{text-align:center;color:#777796;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">ORBITA</div>
+ <p>HAR BIR INSONNING O‘Z OLAMI BOR</p>
+</header>
+
+<main>
+<section class="panel" id="form">
+ <h2>🌌 O‘z olamingni yarat</h2>
+
+ <label>Isming nima?</label>
+ <input id="name" maxlength="24" placeholder="Ismingni yoz...">
+
+ <label>Sayyorang rangini tanla</label>
+ <div class="colors">
+  <button class="color active" style="background:#785cff" data-color="#785cff" data-light="#d4c8ff"></button>
+  <button class="color" style="background:#00bde8" data-color="#00bde8" data-light="#b8f4ff"></button>
+  <button class="color" style="background:#ff54a7" data-color="#ff54a7" data-light="#ffd0e8"></button>
+  <button class="color" style="background:#25d69b" data-color="#25d69b" data-light="#c5ffe9"></button>
+  <button class="color" style="background:#ff9d35" data-color="#ff9d35" data-light="#ffe0ad"></button>
+ </div>
+
+ <label>Bugungi kayfiyating qanday?</label>
+ <select id="mood">
+  <option value="Quvnoq">Quvnoq 😊</option>
+  <option value="Xotirjam">Xotirjam 🌙</option>
+  <option value="Orzular bilan band">Orzular bilan band ✨</option>
+  <option value="Izlanishda">Izlanishda 🚀</option>
+ </select>
+
+ <label>O‘zingni qanday inson deb bilasan?</label>
+ <select id="character">
+  <option>Ijodkor</option>
+  <option>Jasur</option>
+  <option>Mehribon</option>
+  <option>Qiziquvchan</option>
+  <option>Maqsadga intiluvchan</option>
+ </select>
+
+ <label>Eng katta orzuing nima?</label>
+ <input id="dream" maxlength="100" placeholder="Orzuingni yoz...">
+
+ <label>Do‘stlaring ismi (ixtiyoriy)</label>
+ <input id="friends" maxlength="250" placeholder="Ali, Vali, ...">
+ <p class="small">10 tagacha do‘st ismini vergul bilan ajratib yoz.</p>
+
+ <button class="primary" onclick="createPlanet()">SAYYORAMNI YARAT ✨</button>
+</section>
+
+<section class="panel" id="result">
+ <h2>✨ SENING OLAMING</h2>
+ <div class="space" id="space">
+  <div class="planet" id="planet"></div>
+  <div class="ring"></div>
+ </div>
+ <h2 id="planetName"></h2>
+ <p id="description"></p>
+ <p id="friendList"></p>
+ <div class="actions">
+  <button onclick="savePNG()">PNG SAQLASH</button>
+  <button class="secondary" onclick="sharePlanet()">ULASHISH ↗</button>
+ </div>
+ <button class="secondary primary" onclick="back()">QAYTA YARATISH</button>
+</section>
+</main>
+
+<footer>ORBITA © 2026 · Sening olaming, sening hikoyang</footer>
+
+<script>
+let chosen="#785cff";
+let light="#d4c8ff";
+let current=null;
+
+document.querySelectorAll(".color").forEach(btn=>{
+ btn.onclick=()=>{
+  document.querySelectorAll(".color").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  chosen=btn.dataset.color;
+  light=btn.dataset.light;
+ };
+});
+
+function createPlanet(){
+ const name=document.getElementById("name").value.trim();
+ const dream=document.getElementById("dream").value.trim();
+ if(!name||!dream){
+  alert("Isming va orzuingni yoz!");
+  return;
+ }
+ const friends=document.getElementById("friends").value
+ .split(",").map(x=>x.trim()).filter(Boolean).slice(0,10);
+ current={
+  name,dream,
+  mood:document.getElementById("mood").value,
+  character:document.getElementById("character").value,
+  friends,color:chosen,light
+ };
+ showPlanet(current);
+ history.replaceState(null,"",location.pathname+"?orb="+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(current))))));
+}
+
+function showPlanet(d){
+ current=d;
+ document.getElementById("form").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("planet").style.setProperty("--planet",d.color);
+ document.getElementById("planet").style.setProperty("--light",d.light);
+ document.getElementById("planetName").textContent=d.name+" olami";
+ document.getElementById("description").textContent=
+ "Kayfiyati: "+d.mood+" · Xarakteri: "+d.character+
+ ". Orzusi: "+d.dream;
+ document.getElementById("friendList").textContent=
+ d.friends.length?"⭐ Orbitadagi do‘stlar: "+d.friends.join(", "):"⭐ Hozircha sening olamingda faqat sen borsan.";
+ const space=document.getElementById("space");
+ space.querySelectorAll(".star").forEach(s=>s.remove());
+ for(let i=0;i<24;i++){
+  let s=document.createElement("i");
+  s.className="star";
+  s.style.left=Math.random()*95+"%";
+  s.style.top=Math.random()*95+"%";
+  s.style.animationDelay=Math.random()*2+"s";
+  space.appendChild(s);
+ }
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function back(){
+ document.getElementById("result").style.display="none";
+ document.getElementById("form").style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function sharePlanet(){
+ const url=location.href;
+ try{
+  if(navigator.share) await navigator.share({title:"Mening ORBITA olamim",text:"Mening sayyoramni ko‘r!",url});
+  else{
+   await navigator.clipboard.writeText(url);
+   alert("Havola nusxalandi!");
+  }
+ }catch(e){}
+}
+
+function savePNG(){
+ const c=document.createElement("canvas");
+ c.width=900;c.height=900;
+ const x=c.getContext("2d");
+ let g=x.createRadialGradient(450,350,20,450,450,600);
+ g.addColorStop(0,"#25254f");g.addColorStop(1,"#080817");
+ x.fillStyle=g;x.fillRect(0,0,900,900);
+ for(let i=0;i<120;i++){
+  x.fillStyle="#ffffff";
+  x.globalAlpha=Math.random()*.8+.2;
+  x.beginPath();x.arc(Math.random()*900,Math.random()*900,Math.random()*3+1,0,7);x.fill();
+ }
+ x.globalAlpha=1;
+ let glow=x.createRadialGradient(385,340,20,450,450,220);
+ glow.addColorStop(0,current.light);glow.addColorStop(.55,current.color);glow.addColorStop(1,"#09091a");
+ x.fillStyle=glow;x.beginPath();x.arc(450,420,170,0,7);x.fill();
+ x.strokeStyle="#ffffff99";x.lineWidth=7;
+ x.beginPath();x.ellipse(450,420,260,75,-.3,0,Math.PI*2);x.stroke();
+ x.textAlign="center";x.fillStyle="white";
+ x.font="bold 58px Arial";x.fillText(current.name+" OLAMI",450,700);
+ x.font="28px Arial";x.fillStyle="#c7c7ed";
+ x.fillText("ORBITA · SENING OLAMING",450,765);
+ const a=document.createElement("a");
+ a.download="orbita-"+current.name+".png";
+ a.href=c.toDataURL("image/png");a.click();
+}
+
+try{
+ const p=new URLSearchParams(location.search).get("orb");
+ if(p){
+  const d=JSON.parse(decodeURIComponent(escape(atob(p))));
+  if(d.name&&d.color&&d.dream)showPlanet(d);
+ }
+}catch(e){}
+</script>
+</body>
+</html>
